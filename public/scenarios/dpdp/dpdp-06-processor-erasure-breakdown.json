@@ -1,0 +1,366 @@
+{
+  "id": "dpdp-06-processor-erasure-breakdown",
+  "name": "DPDP-06 · Third-Party Data Processor Contract & Erasure Breakdown",
+  "description": "Third-Party Data Processor Contract & Erasure Breakdown. Unauthorised Retention or Secondary Breach affecting Third-Party Cloud & SaaS Data Processors. Statutory anchor: Section 8(1), Section 8(2), Section 8(7)(b), Schedule Sl. No. 1 & 7 (₹50 Cr – ₹250 Cr). The DPDP Act Schedule ceiling is ₹250 crore; monetary estimates are INR and calibrated to that exposure. Assumes 45% of primary incidents escalate into secondary sanctions, litigation, and churn. Proposed controls: Automated API Erasure Propagation & Vendor DPA Audits (RS +16%, ₹0.19 crore/yr). Indicative insurable share: 60%.",
+  "asset": "Third-Party Cloud & SaaS Data Processors",
+  "threatCommunity": "Third-Party Vendor Negligence / Rogue Sub-Processor",
+  "threatEffect": "All",
+  "status": "Approved",
+  "category": "DPDP Act 2023 · Processor Obligations",
+  "currency": "₹",
+  "unitScale": 1,
+  "unitLabel": "₹ (Exact)",
+  "simulationsCount": 10000,
+  "randomSeed": 9206,
+  "riskTolerance": {
+    "veryLowMax": 12500000,
+    "lowMax": 50000000,
+    "moderateMax": 125000000,
+    "significantMax": 250000000,
+    "highMax": 625000000,
+    "targetPercentile": 95
+  },
+  "current": {
+    "lef": {
+      "useDirectLef": false,
+      "directLef": {
+        "low": 0.1462,
+        "mode": 2.1442,
+        "high": 18.0927,
+        "confidence": 4,
+        "enabled": true
+      },
+      "useDirectTef": false,
+      "directTef": {
+        "low": 0.8,
+        "mode": 5.28,
+        "high": 27,
+        "confidence": 4,
+        "enabled": true
+      },
+      "contactFrequency": {
+        "low": 8,
+        "mode": 24,
+        "high": 60,
+        "confidence": 4,
+        "enabled": true
+      },
+      "probabilityOfAction": {
+        "low": 0.1,
+        "mode": 0.22,
+        "high": 0.45,
+        "confidence": 4,
+        "enabled": true
+      },
+      "useDirectVuln": false,
+      "directVuln": {
+        "low": 0.1828,
+        "mode": 0.4061,
+        "high": 0.6701,
+        "confidence": 4,
+        "enabled": true
+      },
+      "threatCapability": {
+        "low": 40,
+        "mode": 65,
+        "high": 88,
+        "confidence": 4,
+        "enabled": true
+      },
+      "resistanceStrength": {
+        "low": 42,
+        "mode": 68,
+        "high": 89,
+        "confidence": 4,
+        "enabled": true
+      }
+    },
+    "primaryLoss": {
+      "productivity": {
+        "low": 200000,
+        "mode": 800000,
+        "high": 4000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "response": {
+        "low": 500000,
+        "mode": 2500000,
+        "high": 12000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "replacement": {
+        "low": 300000,
+        "mode": 1500000,
+        "high": 6000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "finesAndJudgements": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "competitiveAdvantage": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "reputation": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      }
+    },
+    "secondaryLossEventFreq": {
+      "low": 30,
+      "mode": 45,
+      "high": 60,
+      "confidence": 3,
+      "enabled": true
+    },
+    "secondaryLoss": {
+      "productivity": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "response": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "replacement": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "finesAndJudgements": {
+        "low": 3000000,
+        "mode": 55000000,
+        "high": 500000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "competitiveAdvantage": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "reputation": {
+        "low": 2000000,
+        "mode": 20000000,
+        "high": 100000000,
+        "confidence": 4,
+        "enabled": true
+      }
+    },
+    "operationalLoss": {
+      "serviceDowntimeHours": {
+        "low": 4,
+        "mode": 12,
+        "high": 36,
+        "confidence": 3,
+        "enabled": true
+      },
+      "dataRecordsLoss": {
+        "low": 10,
+        "mode": 80,
+        "high": 400,
+        "confidence": 3,
+        "enabled": true
+      }
+    }
+  },
+  "proposed": {
+    "lef": {
+      "useDirectLef": false,
+      "directLef": {
+        "low": 0.049,
+        "mode": 0.7191,
+        "high": 6.0696,
+        "confidence": 4,
+        "enabled": true
+      },
+      "useDirectTef": false,
+      "directTef": {
+        "low": 0.8,
+        "mode": 5.28,
+        "high": 27,
+        "confidence": 4,
+        "enabled": true
+      },
+      "contactFrequency": {
+        "low": 8,
+        "mode": 24,
+        "high": 60,
+        "confidence": 4,
+        "enabled": true
+      },
+      "probabilityOfAction": {
+        "low": 0.1,
+        "mode": 0.22,
+        "high": 0.45,
+        "confidence": 4,
+        "enabled": true
+      },
+      "useDirectVuln": false,
+      "directVuln": {
+        "low": 0.0613,
+        "mode": 0.1362,
+        "high": 0.2248,
+        "confidence": 4,
+        "enabled": true
+      },
+      "threatCapability": {
+        "low": 40,
+        "mode": 65,
+        "high": 88,
+        "confidence": 4,
+        "enabled": true
+      },
+      "resistanceStrength": {
+        "low": 48.72,
+        "mode": 78.88,
+        "high": 99.9,
+        "confidence": 4,
+        "enabled": true
+      }
+    },
+    "primaryLoss": {
+      "productivity": {
+        "low": 200000,
+        "mode": 800000,
+        "high": 4000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "response": {
+        "low": 500000,
+        "mode": 2500000,
+        "high": 12000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "replacement": {
+        "low": 300000,
+        "mode": 1500000,
+        "high": 6000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "finesAndJudgements": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "competitiveAdvantage": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "reputation": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      }
+    },
+    "secondaryLossEventFreq": {
+      "low": 30,
+      "mode": 45,
+      "high": 60,
+      "confidence": 3,
+      "enabled": true
+    },
+    "secondaryLoss": {
+      "productivity": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "response": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "replacement": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "finesAndJudgements": {
+        "low": 3000000,
+        "mode": 55000000,
+        "high": 500000000,
+        "confidence": 4,
+        "enabled": true
+      },
+      "competitiveAdvantage": {
+        "low": 0,
+        "mode": 0,
+        "high": 0,
+        "confidence": 4,
+        "enabled": false
+      },
+      "reputation": {
+        "low": 2000000,
+        "mode": 20000000,
+        "high": 100000000,
+        "confidence": 4,
+        "enabled": true
+      }
+    },
+    "operationalLoss": {
+      "serviceDowntimeHours": {
+        "low": 4,
+        "mode": 12,
+        "high": 36,
+        "confidence": 3,
+        "enabled": true
+      },
+      "dataRecordsLoss": {
+        "low": 10,
+        "mode": 80,
+        "high": 400,
+        "confidence": 3,
+        "enabled": true
+      }
+    }
+  },
+  "hasProposed": true,
+  "proposedControlCost": 1900000,
+  "createdAt": "2026-11-23T17:57:16.790Z",
+  "updatedAt": "2026-11-23T17:57:16.790Z",
+  "regulatory": {
+    "statutory_reference": "Section 8(1), Section 8(2), Section 8(7)(b), Schedule Sl. No. 1 & 7 (₹50 Cr – ₹250 Cr)",
+    "ceiling_inr": 2500000000,
+    "insurable_ratio": 0.6
+  }
+}

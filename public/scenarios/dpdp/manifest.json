@@ -1,0 +1,65 @@
+{
+  "pack": "dpdp-act-2023.pack.json",
+  "regulatory_anchor": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+  "currency": "INR",
+  "unit_scale": 1,
+  "scenario_count": 7,
+  "scenarios": [
+    {
+      "id": "dpdp-01-external-exfiltration-failure-of-safeguards",
+      "name": "DPDP-01 · External Exfiltration & Failure of Reasonable Safeguards",
+      "category": "DPDP Act 2023 · Data Safeguards",
+      "file": "dpdp-01-external-exfiltration-failure-of-safeguards.json",
+      "ceiling_inr": 2500000000,
+      "proposed_control_cost_inr": 6700000
+    },
+    {
+      "id": "dpdp-02-ransomware-operational-loss",
+      "name": "DPDP-02 · Ransomware / Operational Loss of Access & Service Interruption",
+      "category": "DPDP Act 2023 · Ransomware & Availability",
+      "file": "dpdp-02-ransomware-operational-loss.json",
+      "ceiling_inr": 2500000000,
+      "proposed_control_cost_inr": 6300000
+    },
+    {
+      "id": "dpdp-03-delayed-breach-notification",
+      "name": "DPDP-03 · Delayed or Suppressed Personal Data Breach Notification",
+      "category": "DPDP Act 2023 · Breach Notification",
+      "file": "dpdp-03-delayed-breach-notification.json",
+      "ceiling_inr": 2000000000,
+      "proposed_control_cost_inr": 1200000
+    },
+    {
+      "id": "dpdp-04-childrens-data-tracking",
+      "name": "DPDP-04 · Unlawful Processing or Behavioral Tracking of Children's Data",
+      "category": "DPDP Act 2023 · Children’s Data",
+      "file": "dpdp-04-childrens-data-tracking.json",
+      "ceiling_inr": 2000000000,
+      "proposed_control_cost_inr": 1800000
+    },
+    {
+      "id": "dpdp-05-sdf-dpia-audit-failure",
+      "name": "DPDP-05 · Significant Data Fiduciary (SDF) DPIA & Independent Audit Failure",
+      "category": "DPDP Act 2023 · SDF Governance",
+      "file": "dpdp-05-sdf-dpia-audit-failure.json",
+      "ceiling_inr": 1500000000,
+      "proposed_control_cost_inr": 3200000
+    },
+    {
+      "id": "dpdp-06-processor-erasure-breakdown",
+      "name": "DPDP-06 · Third-Party Data Processor Contract & Erasure Breakdown",
+      "category": "DPDP Act 2023 · Processor Obligations",
+      "file": "dpdp-06-processor-erasure-breakdown.json",
+      "ceiling_inr": 2500000000,
+      "proposed_control_cost_inr": 1900000
+    },
+    {
+      "id": "dpdp-07-cross-border-transfer-grievance",
+      "name": "DPDP-07 · Cross-Border Transfer Restriction & Grievance Redressal Default",
+      "category": "DPDP Act 2023 · Cross-Border & Grievance",
+      "file": "dpdp-07-cross-border-transfer-grievance.json",
+      "ceiling_inr": 500000000,
+      "proposed_control_cost_inr": 1500000
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "quantriskscale.openfair.v3",
+  "framework": "Open FAIR (O-RT / O-RA)",
+  "regulatory_anchor": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+  "currency": "INR",
+  "scenarios": [
+    {
+      "id": "DPDP-01",
+      "title": "External Exfiltration & Failure of Reasonable Safeguards",
+      "statutory_reference": "Section 8(5), Section 8(1), Schedule Sl. No. 1 (Up to ₹250 Cr)",
+      "asset": "Customer Digital Personal Data Store",
+      "threat_actor": "External Cybercriminal / Organized Group",
+      "effect": "Confidentiality Breach",
+      "insurable_ratio": 0.75,
+      "fair_parameters": {
+        "CF": { "low": 24, "mode": 72, "high": 240, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.08, "mode": 0.20, "high": 0.45, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.45, "mode": 0.70, "high": 0.92, "confidence": "standard", "unit": "percentile" },
+        "RS": { "low": 0.50, "mode": 0.75, "high": 0.94, "confidence": "high", "unit": "percentile" },
+        "PLM": {
+          "low": 1500000,
+          "mode": 6500000,
+          "high": 35000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 200000, "mode": 1000000, "high": 5000000 },
+            "response": { "low": 1000000, "mode": 4500000, "high": 22000000 },
+            "replacement": { "low": 300000, "mode": 1000000, "high": 8000000 }
+          }
+        },
+        "SLM": {
+          "low": 10000000,
+          "mode": 120000000,
+          "high": 2500000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 5000000, "mode": 80000000, "high": 2500000000 },
+            "reputation_and_churn": { "low": 4000000, "mode": 30000000, "high": 250000000 },
+            "competitive_advantage": { "low": 1000000, "mode": 10000000, "high": 50000000 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Zero-Trust Segmentation & Tokenization", "target_node": "RS", "delta_pct": 0.14, "annual_cost": 4500000 },
+        { "name": "Automated DLP & Egress Monitoring", "target_node": "PLM", "delta_pct": -0.25, "annual_cost": 2200000 }
+      ]
+    },
+    {
+      "id": "DPDP-02",
+      "title": "Ransomware / Operational Loss of Access & Service Interruption",
+      "statutory_reference": "Section 2(u), Section 2(p)(i), Section 37(1), Schedule Sl. No. 1 (Up to ₹250 Cr)",
+      "asset": "Core Production Database & Customer Portal",
+      "threat_actor": "Ransomware Syndicate",
+      "effect": "Availability & Integrity Breach",
+      "insurable_ratio": 0.80,
+      "fair_parameters": {
+        "CF": { "low": 6, "mode": 18, "high": 60, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.12, "mode": 0.25, "high": 0.50, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.55, "mode": 0.78, "high": 0.95, "confidence": "high", "unit": "percentile" },
+        "RS": { "low": 0.55, "mode": 0.80, "high": 0.96, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 5000000,
+          "mode": 28000000,
+          "high": 180000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 3000000, "mode": 18000000, "high": 120000000 },
+            "response": { "low": 1500000, "mode": 7000000, "high": 40000000 },
+            "replacement": { "low": 500000, "mode": 3000000, "high": 20000000 }
+          }
+        },
+        "SLM": {
+          "low": 5000000,
+          "mode": 65000000,
+          "high": 2500000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 2500000, "mode": 45000000, "high": 2500000000 },
+            "reputation_and_churn": { "low": 2500000, "mode": 20000000, "high": 150000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Air-Gapped Immutable Backups (4-Hr RTO)", "target_node": "PLM", "delta_pct": -0.55, "annual_cost": 3500000 },
+        { "name": "EDR + Phishing-Resistant MFA", "target_node": "RS", "delta_pct": 0.12, "annual_cost": 2800000 }
+      ]
+    },
+    {
+      "id": "DPDP-03",
+      "title": "Delayed or Suppressed Personal Data Breach Notification",
+      "statutory_reference": "Section 8(6), Section 33(2)(e), Schedule Sl. No. 2 (Up to ₹200 Cr)",
+      "asset": "Incident Response & Regulatory Reporting Workflow",
+      "threat_actor": "Internal Governance / Escalation Breakdown",
+      "effect": "Statutory Intimation Default",
+      "insurable_ratio": 0.25,
+      "fair_parameters": {
+        "CF": { "low": 1, "mode": 3, "high": 8, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.15, "mode": 0.30, "high": 0.60, "confidence": "low", "unit": "probability" },
+        "TCap": { "low": 0.40, "mode": 0.60, "high": 0.85, "confidence": "low", "unit": "percentile" },
+        "RS": { "low": 0.45, "mode": 0.70, "high": 0.90, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 800000,
+          "mode": 3500000,
+          "high": 15000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 100000, "mode": 500000, "high": 2000000 },
+            "response": { "low": 700000, "mode": 3000000, "high": 13000000 },
+            "replacement": { "low": 0, "mode": 0, "high": 0 }
+          }
+        },
+        "SLM": {
+          "low": 10000000,
+          "mode": 150000000,
+          "high": 2000000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 8000000, "mode": 130000000, "high": 2000000000 },
+            "reputation_and_churn": { "low": 2000000, "mode": 20000000, "high": 120000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Automated Breach Triage & DPB Notification Playbook", "target_node": "RS", "delta_pct": 0.20, "annual_cost": 1200000 }
+      ]
+    },
+    {
+      "id": "DPDP-04",
+      "title": "Unlawful Processing or Behavioral Tracking of Children's Data",
+      "statutory_reference": "Section 9(1), Section 9(3), Schedule Sl. No. 3 (Up to ₹200 Cr)",
+      "asset": "Consumer Mobile App & AdTech Analytics SDKs",
+      "threat_actor": "Internal Product / Marketing Misconfiguration",
+      "effect": "Unlawful Processing & Tracking",
+      "insurable_ratio": 0.20,
+      "fair_parameters": {
+        "CF": { "low": 4, "mode": 12, "high": 36, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.20, "mode": 0.40, "high": 0.70, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.35, "mode": 0.55, "high": 0.80, "confidence": "standard", "unit": "percentile" },
+        "RS": { "low": 0.40, "mode": 0.65, "high": 0.88, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 1200000,
+          "mode": 5500000,
+          "high": 25000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 400000, "mode": 2000000, "high": 10000000 },
+            "response": { "low": 300000, "mode": 1500000, "high": 6000000 },
+            "replacement": { "low": 500000, "mode": 2000000, "high": 9000000 }
+          }
+        },
+        "SLM": {
+          "low": 15000000,
+          "mode": 180000000,
+          "high": 2000000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 10000000, "mode": 150000000, "high": 2000000000 },
+            "reputation_and_churn": { "low": 5000000, "mode": 30000000, "high": 200000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Verifiable Parental Consent & SDK Tracker Gate", "target_node": "RS", "delta_pct": 0.22, "annual_cost": 1800000 }
+      ]
+    },
+    {
+      "id": "DPDP-05",
+      "title": "Significant Data Fiduciary (SDF) DPIA & Independent Audit Failure",
+      "statutory_reference": "Section 10(2)(a)-(c), Section 28(7), Schedule Sl. No. 4 (Up to ₹150 Cr)",
+      "asset": "Enterprise Privacy Governance & DPIA Program",
+      "threat_actor": "Internal Compliance Omission",
+      "effect": "Statutory Governance Default",
+      "insurable_ratio": 0.15,
+      "fair_parameters": {
+        "CF": { "low": 1, "mode": 2, "high": 4, "confidence": "high", "unit": "events/yr" },
+        "PoA": { "low": 0.25, "mode": 0.45, "high": 0.75, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.30, "mode": 0.50, "high": 0.75, "confidence": "standard", "unit": "percentile" },
+        "RS": { "low": 0.50, "mode": 0.72, "high": 0.92, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 1500000,
+          "mode": 4500000,
+          "high": 18000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 500000, "mode": 1500000, "high": 6000000 },
+            "response": { "low": 1000000, "mode": 3000000, "high": 12000000 },
+            "replacement": { "low": 0, "mode": 0, "high": 0 }
+          }
+        },
+        "SLM": {
+          "low": 10000000,
+          "mode": 110000000,
+          "high": 1500000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 8000000, "mode": 95000000, "high": 1500000000 },
+            "reputation_and_churn": { "low": 2000000, "mode": 15000000, "high": 80000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Continuous DPIA Automation & India DPO Office", "target_node": "RS", "delta_pct": 0.18, "annual_cost": 3200000 }
+      ]
+    },
+    {
+      "id": "DPDP-06",
+      "title": "Third-Party Data Processor Contract & Erasure Breakdown",
+      "statutory_reference": "Section 8(1), Section 8(2), Section 8(7)(b), Schedule Sl. No. 1 & 7 (₹50 Cr – ₹250 Cr)",
+      "asset": "Third-Party Cloud & SaaS Data Processors",
+      "threat_actor": "Third-Party Vendor Negligence / Rogue Sub-Processor",
+      "effect": "Unauthorised Retention or Secondary Breach",
+      "insurable_ratio": 0.60,
+      "fair_parameters": {
+        "CF": { "low": 8, "mode": 24, "high": 60, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.10, "mode": 0.22, "high": 0.45, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.40, "mode": 0.65, "high": 0.88, "confidence": "standard", "unit": "percentile" },
+        "RS": { "low": 0.42, "mode": 0.68, "high": 0.89, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 1000000,
+          "mode": 4800000,
+          "high": 22000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 200000, "mode": 800000, "high": 4000000 },
+            "response": { "low": 500000, "mode": 2500000, "high": 12000000 },
+            "replacement": { "low": 300000, "mode": 1500000, "high": 6000000 }
+          }
+        },
+        "SLM": {
+          "low": 5000000,
+          "mode": 75000000,
+          "high": 500000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 3000000, "mode": 55000000, "high": 500000000 },
+            "reputation_and_churn": { "low": 2000000, "mode": 20000000, "high": 100000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Automated API Erasure Propagation & Vendor DPA Audits", "target_node": "RS", "delta_pct": 0.16, "annual_cost": 1900000 }
+      ]
+    },
+    {
+      "id": "DPDP-07",
+      "title": "Cross-Border Transfer Restriction & Grievance Redressal Default",
+      "statutory_reference": "Section 16(1), Section 12, Section 13, Schedule Sl. No. 7 (Up to ₹50 Cr)",
+      "asset": "Global Data Replication Pipelines & Grievance Portal",
+      "threat_actor": "Internal Cloud Ops / Engineering",
+      "effect": "Restricted Geo-Transfer & Rights Denial",
+      "insurable_ratio": 0.20,
+      "fair_parameters": {
+        "CF": { "low": 3, "mode": 10, "high": 30, "confidence": "standard", "unit": "events/yr" },
+        "PoA": { "low": 0.15, "mode": 0.30, "high": 0.55, "confidence": "standard", "unit": "probability" },
+        "TCap": { "low": 0.30, "mode": 0.50, "high": 0.75, "confidence": "standard", "unit": "percentile" },
+        "RS": { "low": 0.48, "mode": 0.72, "high": 0.90, "confidence": "standard", "unit": "percentile" },
+        "PLM": {
+          "low": 800000,
+          "mode": 3200000,
+          "high": 14000000,
+          "confidence": "standard",
+          "unit": "INR",
+          "breakdown": {
+            "productivity": { "low": 200000, "mode": 800000, "high": 4000000 },
+            "response": { "low": 200000, "mode": 900000, "high": 4000000 },
+            "replacement": { "low": 400000, "mode": 1500000, "high": 6000000 }
+          }
+        },
+        "SLM": {
+          "low": 4000000,
+          "mode": 45000000,
+          "high": 500000000,
+          "confidence": "low",
+          "unit": "INR",
+          "breakdown": {
+            "fines_and_judgments": { "low": 3000000, "mode": 38000000, "high": 500000000 },
+            "reputation_and_churn": { "low": 1000000, "mode": 7000000, "high": 40000000 },
+            "competitive_advantage": { "low": 0, "mode": 0, "high": 0 }
+          }
+        }
+      },
+      "proposed_controls": [
+        { "name": "Geo-Fenced Cloud Policy Guardrails & Consent Manager Sync", "target_node": "RS", "delta_pct": 0.19, "annual_cost": 1500000 }
+      ]
+    }
+  ]
+}
